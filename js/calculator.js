@@ -94,6 +94,7 @@ function renderMarket(ids, powerGh, leagueName, powerBadgeKey, powerBadgeText) {
 function syncMarket(powerGh, leagueName) {
     renderMarket({info: 'leagueInfo', body: 'tableBody', header: '#nextLeagueHeader .nl-name'},
         powerGh, leagueName, 'text_power_badge', 'ПОТУЖНІСТЬ:');
+    renderWithdraw(powerGh, leagueName);
 }
 
 /* ================= вкладка «Топ ліги» =================
@@ -156,6 +157,7 @@ const GH_STRICT = {Eh: 1e9, Th: 1e3, Ph: 1e6, Zh: 1e12};
 const RX_MINERS = /Miners[^\d]*([\d.,\s]+)\s*(Eh|Ph|Th|Zh)/i;
 const RX_CURRENT = /Current power[^\d]*([\d.,\s]+)\s*(Eh|Ph|Th|Zh)/i;
 const RX_MAX = /Maximum power[^\d]*([\d.,\s]+)\s*(Eh|Ph|Th|Zh)/i;
+const RX_RACK = /Rack\s*Bonus(?:\s*power)?[^\d]*([\d.,\s]+)\s*(Eh|Ph|Th|Zh|Gh)/i;
 const RX_BONUS = /Bonus Power[^\d]*([\d.,\s]+)%?[^\d]*([\d.,\s]+)?\s*(Eh|Ph|Th|Zh)/i;
 
 const toNumber = s => parseFloat(s.replace(/\s/g, '').replace(',', '.'));
@@ -176,9 +178,20 @@ function parseBonus(text) {
 }
 
 /* ================= підписи «до наступної ліги» ================= */
+/** точне значення: не вище Eh/s, 3 знаки із заокругленням, пробіл між тисячами (12 998.843 Eh/s) */
+function formatExact(gh) {
+    const [v, u] = scalePower(gh, ['Gh/s', 'Th/s', 'Ph/s', 'Eh/s']);
+    return v.toFixed(3).replace(/\B(?=(\d{3})+\.)/g, ' ') + ' ' + u;
+}
+
+/** відстань до ліги: 3 знаки після коми, із заокругленням */
+function formatDistance(gh) {
+    const [v, u] = scalePower(gh, ['Gh/s', 'Th/s', 'Ph/s', 'Eh/s', 'Zh/s']);
+    return v.toFixed(3) + ' ' + u;
+}
 function setDist(el, nxt, leftGh, keyNext, keyMax, fbNext, fbMax) {
     if (nxt) {
-        const power = formatPower(leftGh);
+        const power = formatDistance(leftGh);
         el.dataset.name = nxt.name;
         el.dataset.power = power;
         el.dataset.lang = keyNext;
@@ -214,7 +227,7 @@ function calculateAll() {
     if (!rawEl) return;
 
     const freon = readPctInput('freon_pct');
-    let miners, hamsterPercent, hamsterPower, freonPower, bonusPercent, currentGame, hammyHooksPower, maxPower;
+    let miners, hamsterPercent, hamsterPower, freonPower, bonusPercent, currentGame, hammyHooksPower, maxPower, rackPower;
 
     if (!state.api) {
         const text = rawEl.value;
@@ -227,6 +240,7 @@ function calculateAll() {
         currentGame = parseSimple(text, RX_CURRENT) || 0;
         hammyHooksPower = (miners * 5) * parseFloat($('hammy_hooks').value) || 0;
         maxPower = parseSimple(text, RX_MAX) || currentGame;
+        rackPower = parseSimple(text, RX_RACK);
     } else {
         const a = state.api;
         miners = a.miners;
@@ -237,6 +251,7 @@ function calculateAll() {
         currentGame = a.currentPower;
         hammyHooksPower = state.hooks.hamstersPower;
         maxPower = a.maximumPower;
+        rackPower = a.rackBonus;
     }
     const currentGameForCalc = currentGame - hamsterPower - freonPower - hammyHooksPower;
 
@@ -300,11 +315,16 @@ function calculateAll() {
     const leagueFloor = getLeagueInfo(maxPower).cur.limit;
     const finalMaxPower = Math.max(leagueFloor,
         (!recalcEl || recalcEl.checked) ? rawFinalMax : Math.min(maxPower, rawFinalMax));
-    const finalNxt = getLeagueInfo(finalMaxPower).nxt;
-    const finalLeft = finalNxt ? finalNxt.limit - finalMaxPower : undefined;
+    /* чиста фінальна потужність: майнери × (1 + відсоток майнерів) + стійки; без хом'яків, фреону та ігор */
+    const rackShift = newRows.reduce((s, r) => s + r.p * r.r / 100, 0)
+        - oldRows.reduce((s, r) => s + r.p * r.r / 100, 0);
+    const cleanFinalPower = finalMinersBase * (1 + finalGlobalBonus / 100) + rackPower + rackShift;
+    $('clean_final').textContent = formatExact(cleanFinalPower);
+    const finalNxt = getLeagueInfo(cleanFinalPower).nxt;
+    const finalLeft = finalNxt ? finalNxt.limit - cleanFinalPower : undefined;
     const finalDist = $('final_dist_next');
     setDist(finalDist, finalNxt, finalLeft, 'calc_final_dist_next', 'calc_final_max_league',
-        (n, p) => `Після змін до ${n} ≈ ${p} (рахується від maxPower)`,
+        (n, p) => `Після змін до ${n} ≈ ${p} (рахується від чистої потужності)`,
         'Після змін: Ти в максимальній лізі!');
 
     syncMarket(finalTotalFull, getLeagueInfo(finalMaxPower).cur.name);
@@ -357,7 +377,7 @@ async function getUserApiForCalculateNew() {
 
         Object.assign(state, {minersRaw, bonusRaw, hamsterPowerRaw});
         state.hooks = getHammyHooksDetails(d.temp, minersRaw);
-        state.bonusPercentClear = ((bonusRaw - hamsterPowerRaw - freonPower) / minersRaw) * 100;
+        state.bonusPercentClear = d.bonus_percent / 100;                             // відсоток майнерів + сети, без хом'яків
 
         const leagueName = pData.data.league.title.en || 'Bronze I';
 

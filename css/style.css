@@ -285,6 +285,8 @@ h3{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.tg-icon{animation:none}}
 
+.clean-final{margin-top:8px;font-size:15px;font-weight:bold}
+.final-dist-next{margin-top:6px;font-size:15px;font-weight:bold}
 .league-recalc{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:.85rem;opacity:.85;cursor:pointer}
 .league-recalc input{width:auto;accent-color:#00e676}
 
@@ -303,118 +305,172 @@ h3{font-size:16px}
 .theme-btn{width:auto;padding:5px 10px;border-radius:6px;background:#0f3460;border:1px solid #00ff8844;color:#fff;cursor:pointer;font-size:14px;line-height:1}
 
 /* ===== light theme ===== */
-html[data-theme="light"] body{background:#d5dbe6;color:#1b2438}
-html[data-theme="light"] .block,html[data-theme="light"] .support-block,html[data-theme="light"] .table-wrapper,html[data-theme="light"] .tab-btn.active{background:#e6eaf2;border-color:#3f8f6f}
-html[data-theme="light"] .audit-container{background:#dde2ec;border-color:#095a3455}
-html[data-theme="light"] .total-block,html[data-theme="light"] .result-container,html[data-theme="light"] .freon-container,html[data-theme="light"] .indiv-res{background:#cdd5e3;border-color:#095a34}
-html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea,html[data-theme="light"] .theme-btn,html[data-theme="light"] .support-addr,html[data-theme="light"] .thumb{background:#cdd5e3;color:#1b2438;border-color:#a9b5ca}
-html[data-theme="light"] textarea{color:#095a34}
-html[data-theme="light"] .v2-btn{background:#cdd5e3;color:#095a34;border-color:#095a34}
-html[data-theme="light"] thead tr{background:#c6cfdf}
-html[data-theme="light"] th{color:#095a34;border-bottom-color:#095a34}
-html[data-theme="light"] table,html[data-theme="light"] .rec-table,html[data-theme="light"] .mn-name,html[data-theme="light"] .need b,html[data-theme="light"] .block-title,html[data-theme="light"] .support-addr,html[data-theme="light"] .res-label,html[data-theme="light"] .res-sub{color:#1b2438}
+html[data-theme="light"] body{background:#e8eef7;color:#0b1220}
+html[data-theme="light"] .block,html[data-theme="light"] .support-block,html[data-theme="light"] .table-wrapper,html[data-theme="light"] .tab-btn.active{background:#ffffff;border-color:#7d93bd}
+html[data-theme="light"] .audit-container{background:#f8faff;border-color:#046c4e55}
+html[data-theme="light"] .total-block,html[data-theme="light"] .result-container,html[data-theme="light"] .freon-container,html[data-theme="light"] .indiv-res{background:#eef3fc;border-color:#046c4e}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea,html[data-theme="light"] .theme-btn,html[data-theme="light"] .support-addr,html[data-theme="light"] .thumb{background:#eef3fc;color:#0b1220;border-color:#8494b2}
+html[data-theme="light"] textarea{color:#046c4e}
+html[data-theme="light"] .v2-btn{background:#eef3fc;color:#046c4e;border-color:#046c4e}
+html[data-theme="light"] thead tr{background:#dbe7fb}
+html[data-theme="light"] th{color:#046c4e;border-bottom-color:#046c4e}
+html[data-theme="light"] table,html[data-theme="light"] .rec-table,html[data-theme="light"] .mn-name,html[data-theme="light"] .need b,html[data-theme="light"] .block-title,html[data-theme="light"] .support-addr,html[data-theme="light"] .res-label,html[data-theme="light"] .res-sub,html[data-theme="light"] .clean-final{color:#0b1220}
 html[data-theme="light"] tbody tr:nth-child(even){background:rgba(70,90,140,.10)}
-html[data-theme="light"] tbody tr:hover{background:#bccbe4!important}
-html[data-theme="light"] .site-title,html[data-theme="light"] .support-title,html[data-theme="light"] .help-info summary,html[data-theme="light"] .bonus-placeholder,html[data-theme="light"] .tg-link,html[data-theme="light"] .lk-icon,html[data-theme="light"] .yes,html[data-theme="light"] .nd.ok,html[data-theme="light"] .gain-line,html[data-theme="light"] .indiv-res.gain{color:#095a34}
-html[data-theme="light"] .res-val,html[data-theme="light"] .c-cyan,html[data-theme="light"] .coin-cell{color:#00557a}
-html[data-theme="light"] .dist-next,html[data-theme="light"] .acc-orange,html[data-theme="light"] .nd.lack,html[data-theme="light"] .result-container,html[data-theme="light"] #nextLeagueHeader .nl-name,html[data-theme="light"] .block-title-miners.old{color:#8a4600}
-html[data-theme="light"] .support-text,html[data-theme="light"] .seo-text h2,html[data-theme="light"] .sort-row{color:#4a5670}
-html[data-theme="light"] .seo-text p,html[data-theme="light"] .support-note,html[data-theme="light"] .fld-label,html[data-theme="light"] .grid-labels,html[data-theme="light"] .mn-lvl,html[data-theme="light"] .empty-row{color:#6b7690}
+html[data-theme="light"] tbody tr:hover{background:#cfe0ff!important}
+html[data-theme="light"] .site-title,html[data-theme="light"] .support-title,html[data-theme="light"] .help-info summary,html[data-theme="light"] .bonus-placeholder,html[data-theme="light"] .tg-link,html[data-theme="light"] .lk-icon,html[data-theme="light"] .yes,html[data-theme="light"] .nd.ok,html[data-theme="light"] .gain-line,html[data-theme="light"] .indiv-res.gain{color:#046c4e}
+html[data-theme="light"] .res-val,html[data-theme="light"] .c-cyan,html[data-theme="light"] .coin-cell{color:#0559c9}
+html[data-theme="light"] .dist-next,html[data-theme="light"] .acc-orange,html[data-theme="light"] .nd.lack,html[data-theme="light"] .result-container,html[data-theme="light"] #nextLeagueHeader .nl-name,html[data-theme="light"] .block-title-miners.old{color:#b04a00}
+html[data-theme="light"] .support-text,html[data-theme="light"] .seo-text h2,html[data-theme="light"] .sort-row{color:#334155}
+html[data-theme="light"] .seo-text p,html[data-theme="light"] .support-note,html[data-theme="light"] .fld-label,html[data-theme="light"] .grid-labels,html[data-theme="light"] .mn-lvl,html[data-theme="light"] .empty-row{color:#475569}
 html[data-theme="light"] .tab-btn{opacity:.65}html[data-theme="light"] .tab-btn.active{opacity:1}
 html[data-theme="light"] .league-badge{color:#fff}
-html[data-theme="light"] .no,html[data-theme="light"] .indiv-res.loss{color:#d62839}
-html[data-theme="light"] .sticky-first thead th:first-child,html[data-theme="light"] .audit-table th,html[data-theme="light"] .prog-table tr.group td{background:#c6cfdf;color:#095a34}
-html[data-theme="light"] .sticky-first tbody td:first-child{background:#e6eaf2}
-html[data-theme="light"] .sticky-first tbody tr:nth-child(even) td:first-child{background:#d9dfec}
-html[data-theme="light"] .sticky-first tbody tr:hover td:first-child{background:#bccbe4}
+html[data-theme="light"] .no,html[data-theme="light"] .indiv-res.loss{color:#c8102e}
+html[data-theme="light"] .sticky-first thead th:first-child,html[data-theme="light"] .audit-table th,html[data-theme="light"] .prog-table tr.group td{background:#dbe7fb;color:#046c4e}
+html[data-theme="light"] .sticky-first tbody td:first-child{background:#ffffff}
+html[data-theme="light"] .sticky-first tbody tr:nth-child(even) td:first-child{background:#f1f5fd}
+html[data-theme="light"] .sticky-first tbody tr:hover td:first-child{background:#cfe0ff}
 html[data-theme="light"] .tg-banner{background:#c9dcea;border-color:#5a9bc2;color:#1d4a6a}html[data-theme="light"] .tg-banner:hover{background:#bdd3e4}html[data-theme="light"] .tg-banner-icon{color:#2a86bd}
 
 /* ===== light theme: text colours (auto) ===== */
-html[data-theme="light"] table{color:#1b2438}
-html[data-theme="light"] th{color:#095a34}
-html[data-theme="light"] #nextLeagueHeader .nl-name{color:#8a4600}
-html[data-theme="light"] .need b{color:#1b2438}
-html[data-theme="light"] .nd.lack{color:#8a4600}
-html[data-theme="light"] .nd.ok{color:#095a34}
-html[data-theme="light"] .coin-cell{color:#00557a}
-html[data-theme="light"] .usd{color:#095a34}
-html[data-theme="light"] .c-cyan{color:#00557a}
-html[data-theme="light"] body{color:#1b2438}
-html[data-theme="light"] .block-title{color:#1b2438}
-html[data-theme="light"] textarea{color:#095a34}
-html[data-theme="light"] input,html[data-theme="light"] select{color:#1b2438}
-html[data-theme="light"] .freon-pct{color:#c2152a}
-html[data-theme="light"] .dist-next{color:#8a4600}
-html[data-theme="light"] .grid-labels{color:#566077}
-html[data-theme="light"] .indiv-res.loss{color:#c2152a}
-html[data-theme="light"] .indiv-res.gain{color:#095a34}
-html[data-theme="light"] .btn-add{color:#00557a}
-html[data-theme="light"] .btn-del{color:#c2152a}
-html[data-theme="light"] .v2-btn{color:#095a34}
-html[data-theme="light"] .result-container{color:#8a4600}
-html[data-theme="light"] .res-val{color:#00557a}
-html[data-theme="light"] .acc-orange{color:#8a4600}
-html[data-theme="light"] .block-title-miners{color:#095a34}
-html[data-theme="light"] .block-title-miners.old{color:#8a4600}
-html[data-theme="light"] .help-info summary{color:#095a34}
-html[data-theme="light"] .bonus-placeholder{color:#095a34}
-html[data-theme="light"] .fld-label{color:#566077}
-html[data-theme="light"] .sort-row{color:#1b2438}
-html[data-theme="light"] .rec-table{color:#1b2438}
-html[data-theme="light"] .rec-table thead tr{color:#566077}
-html[data-theme="light"] .gain-line{color:#095a34}
-html[data-theme="light"] .empty-row{color:#566077}
-html[data-theme="light"] .yes{color:#095a34}
-html[data-theme="light"] .no{color:#c2152a}
-html[data-theme="light"] .mn-name{color:#1b2438}
-html[data-theme="light"] .mn-lvl{color:#566077}
-html[data-theme="light"] .miner-loc{color:#00557a}
-html[data-theme="light"] .c-gray{color:#1b2438}
-html[data-theme="light"] .c-orange{color:#8a4600}
-html[data-theme="light"] .tot-green{color:#095a34}
-html[data-theme="light"] .tot-orange{color:#8a4600}
-html[data-theme="light"] .audit-table th,html[data-theme="light"] .audit-table td{color:#1b2438}
-html[data-theme="light"] .audit-table th{color:#095a34}
-html[data-theme="light"] .dupe-name{color:#c2152a}
-html[data-theme="light"] .dupe-qty{color:#1b2438}
-html[data-theme="light"] .audit-title{color:#095a34}
-html[data-theme="light"] .audit-h4{color:#c2152a}
-html[data-theme="light"] .audit-h3.red{color:#c2152a}
-html[data-theme="light"] .audit-h3.cyan{color:#00557a}
-html[data-theme="light"] .audit-note{color:#1b2438}
+html[data-theme="light"] table{color:#0b1220}
+html[data-theme="light"] th{color:#046c4e}
+html[data-theme="light"] #nextLeagueHeader .nl-name{color:#b04a00}
+html[data-theme="light"] .need b{color:#0b1220}
+html[data-theme="light"] .nd.lack{color:#b04a00}
+html[data-theme="light"] .nd.ok{color:#046c4e}
+html[data-theme="light"] .coin-cell{color:#0559c9}
+html[data-theme="light"] .usd{color:#046c4e}
+html[data-theme="light"] .c-cyan{color:#0559c9}
+html[data-theme="light"] body{color:#0b1220}
+html[data-theme="light"] .block-title{color:#0b1220}
+html[data-theme="light"] textarea{color:#046c4e}
+html[data-theme="light"] input,html[data-theme="light"] select{color:#0b1220}
+html[data-theme="light"] .freon-pct{color:#c8102e}
+html[data-theme="light"] .dist-next{color:#b04a00}
+html[data-theme="light"] .grid-labels{color:#475569}
+html[data-theme="light"] .indiv-res.loss{color:#c8102e}
+html[data-theme="light"] .indiv-res.gain{color:#046c4e}
+html[data-theme="light"] .btn-add{color:#0559c9}
+html[data-theme="light"] .btn-del{color:#c8102e}
+html[data-theme="light"] .v2-btn{color:#046c4e}
+html[data-theme="light"] .result-container{color:#b04a00}
+html[data-theme="light"] .res-val{color:#0559c9}
+html[data-theme="light"] .acc-orange{color:#b04a00}
+html[data-theme="light"] .block-title-miners{color:#046c4e}
+html[data-theme="light"] .block-title-miners.old{color:#b04a00}
+html[data-theme="light"] .help-info summary{color:#046c4e}
+html[data-theme="light"] .bonus-placeholder{color:#046c4e}
+html[data-theme="light"] .fld-label{color:#475569}
+html[data-theme="light"] .sort-row{color:#0b1220}
+html[data-theme="light"] .rec-table{color:#0b1220}
+html[data-theme="light"] .rec-table thead tr{color:#475569}
+html[data-theme="light"] .gain-line{color:#046c4e}
+html[data-theme="light"] .empty-row{color:#475569}
+html[data-theme="light"] .yes{color:#046c4e}
+html[data-theme="light"] .no{color:#c8102e}
+html[data-theme="light"] .mn-name{color:#0b1220}
+html[data-theme="light"] .mn-lvl{color:#475569}
+html[data-theme="light"] .miner-loc{color:#0559c9}
+html[data-theme="light"] .c-gray{color:#0b1220}
+html[data-theme="light"] .c-orange{color:#b04a00}
+html[data-theme="light"] .tot-green{color:#046c4e}
+html[data-theme="light"] .tot-orange{color:#b04a00}
+html[data-theme="light"] .audit-table th,html[data-theme="light"] .audit-table td{color:#0b1220}
+html[data-theme="light"] .audit-table th{color:#046c4e}
+html[data-theme="light"] .dupe-name{color:#c8102e}
+html[data-theme="light"] .dupe-qty{color:#0b1220}
+html[data-theme="light"] .audit-title{color:#046c4e}
+html[data-theme="light"] .audit-h4{color:#c8102e}
+html[data-theme="light"] .audit-h3.red{color:#c8102e}
+html[data-theme="light"] .audit-h3.cyan{color:#0559c9}
+html[data-theme="light"] .audit-note{color:#0b1220}
 html[data-theme="light"] .audit-loader{color:#7d6200}
-html[data-theme="light"] .sell-ok{color:#095a34}
-html[data-theme="light"] .sell-no{color:#c2152a}
-html[data-theme="light"] .found-title{color:#095a34}
-html[data-theme="light"] .all-unique{color:#095a34}
-html[data-theme="light"] .crypto-title{color:#00557a}
-html[data-theme="light"] .coin-card .grid-labels span+span{color:#1b2438}
-html[data-theme="light"] .dbq-title{color:#1b2438}
-html[data-theme="light"] .dbq-lbl-s{color:#3d4863}
+html[data-theme="light"] .sell-ok{color:#046c4e}
+html[data-theme="light"] .sell-no{color:#c8102e}
+html[data-theme="light"] .found-title{color:#046c4e}
+html[data-theme="light"] .all-unique{color:#046c4e}
+html[data-theme="light"] .crypto-title{color:#0559c9}
+html[data-theme="light"] .coin-card .grid-labels span+span{color:#0b1220}
+html[data-theme="light"] .dbq-title{color:#0b1220}
+html[data-theme="light"] .dbq-lbl-s{color:#334155}
 html[data-theme="light"] .dbq-lbl{color:#454fbd}
 html[data-theme="light"] .dbq-tok{color:#0b7a6e}
-html[data-theme="light"] .dbq-err{color:#c2152a}
-html[data-theme="light"] .support-title{color:#095a34}
-html[data-theme="light"] .support-text{color:#3d4863}
-html[data-theme="light"] .support-addr{color:#1b2438}
-html[data-theme="light"] .support-note{color:#566077}
-html[data-theme="light"] .site-title{color:#095a34}
-html[data-theme="light"] .seo-text h2{color:#3d4863}
-html[data-theme="light"] .seo-text p{color:#566077}
-html[data-theme="light"] .prog-grid label{color:#566077}
-html[data-theme="light"] .prog-table td:last-child{color:#1b2438}
-html[data-theme="light"] .prog-table tr.group td{color:#095a34}
-html[data-theme="light"] .prog-table tr.total td{color:#8a4600}
-html[data-theme="light"] [style*="c2c6cf"]{color:#3d4863!important}
-html[data-theme="light"] .tg-link,html[data-theme="light"] .lk-icon{color:#095a34}
+html[data-theme="light"] .dbq-err{color:#c8102e}
+html[data-theme="light"] .support-title{color:#046c4e}
+html[data-theme="light"] .support-text{color:#334155}
+html[data-theme="light"] .support-addr{color:#0b1220}
+html[data-theme="light"] .support-note{color:#475569}
+html[data-theme="light"] .site-title{color:#046c4e}
+html[data-theme="light"] .seo-text h2{color:#334155}
+html[data-theme="light"] .seo-text p{color:#475569}
+html[data-theme="light"] .prog-grid label{color:#475569}
+html[data-theme="light"] .prog-table td:last-child{color:#0b1220}
+html[data-theme="light"] .prog-table tr.group td{color:#046c4e}
+html[data-theme="light"] .prog-table tr.total td{color:#b04a00}
+html[data-theme="light"] [style*="c2c6cf"]{color:#334155!important}
+html[data-theme="light"] .tg-link,html[data-theme="light"] .lk-icon{color:#046c4e}
 html[data-theme="light"] .tg-banner{color:#14405e}
-html[data-theme="light"] .theme-btn{color:#1b2438}
+html[data-theme="light"] .theme-btn{color:#0b1220}
 html[data-theme="light"] .tab-btn{opacity:.8}
-html[data-theme="light"] .nd.lack,html[data-theme="light"] .tot-orange,html[data-theme="light"] .c-orange{color:#8a4600}
-html[data-theme="light"] [style*="color: rgb(255, 255, 255)"]{color:#1b2438!important}
-html[data-theme="light"] [style*="color: rgb(255, 71, 87)"]{color:#c2152a!important}
-html[data-theme="light"] [style*="color:#888"]{color:#566077!important}
+html[data-theme="light"] .nd.lack,html[data-theme="light"] .tot-orange,html[data-theme="light"] .c-orange{color:#b04a00}
+html[data-theme="light"] [style*="color: rgb(255, 255, 255)"]{color:#0b1220!important}
+html[data-theme="light"] [style*="color: rgb(255, 71, 87)"]{color:#c8102e!important}
+html[data-theme="light"] [style*="color:#888"]{color:#475569!important}
 html[data-theme="light"] .league-badge{background:#b8286f}
 html[data-theme="light"] [style*="color: red"],html[data-theme="light"] [style*="color:red"],html[data-theme="light"] [style*="rgb(255, 0, 0)"]{color:#b00020!important}
-html[data-theme="light"] .aads-sticky-container label{background:#a9b5ca}
-html[data-theme="light"] .aads-sticky-container svg{fill:#1b2438}
+html[data-theme="light"] .aads-sticky-container label{background:#8494b2}
+html[data-theme="light"] .aads-sticky-container svg{fill:#0b1220}
+
+/* ===== light theme: контраст та акценти ===== */
+html[data-theme="light"] .block,html[data-theme="light"] .table-wrapper,html[data-theme="light"] .support-block,html[data-theme="light"] .audit-container{box-shadow:0 3px 12px rgba(30,58,110,.14)}
+html[data-theme="light"] .block{border-top:4px solid #0559c9}
+html[data-theme="light"] .audit-table{background:#fff}
+html[data-theme="light"] .audit-table td{border-color:#cbd8ee}
+html[data-theme="light"] .audit-table tbody tr:nth-child(even){background:#f1f5fd}
+html[data-theme="light"] .audit-table tbody tr:hover{background:#cfe0ff!important}
+html[data-theme="light"] thead tr,html[data-theme="light"] .sticky-first thead th:first-child,html[data-theme="light"] .audit-table th,html[data-theme="light"] .prog-table tr.group td{background:#1e3a6e}
+html[data-theme="light"] th,html[data-theme="light"] .audit-table th,html[data-theme="light"] .prog-table tr.group td,html[data-theme="light"] .rec-table thead tr,html[data-theme="light"] #nextLeagueHeader .nl-name{color:#fff}
+html[data-theme="light"] th{border-bottom-color:#f59e0b}
+html[data-theme="light"] .total-block{background:#e3f6ec;border:2px solid #059669}
+html[data-theme="light"] .result-container{background:#fff4e0;border:2px solid #e07b00}
+html[data-theme="light"] .freon-container{background:#fff1f2;border-color:#e11d48}
+html[data-theme="light"] .v2-btn{background:#047857;color:#fff;border-color:#047857}
+html[data-theme="light"] .tab-btn{background:#fff;color:#1e3a6e;border-color:#7d93bd;opacity:1}
+html[data-theme="light"] .tab-btn.active{background:#0559c9;color:#fff;border-color:#0559c9}
+html[data-theme="light"] .miner-loc{color:#0559c9}
+html[data-theme="light"] .thumb{background:#e3ecfb}
+html[data-theme="light"] .coin-card{background:#fff}
+html[data-theme="light"] #pieChart{background:#dbe7fb}
+html[data-theme="light"] .sticky-first thead th:first-child,html[data-theme="light"] .audit-table th{color:#fff}
+
+/* ===== таймер виводу ===== */
+.wd-box>summary{cursor:pointer;font-weight:bold;font-size:14px;text-transform:uppercase;text-align:center}
+.wd-new{display:inline-block;background:#ff4757;color:#fff;border-radius:20px;padding:3px 10px;font-size:11px;margin:0 6px;animation:wdPulse 1.8s ease-in-out infinite}
+@keyframes wdPulse{50%{box-shadow:0 0 0 5px #ff475744}}
+@media (prefers-reduced-motion:reduce){.wd-new{animation:none}}
+.wd-modes{display:flex;gap:6px;margin-top:12px}
+.wd-modes button{flex:1;padding:8px;border-radius:8px;border:1px solid #00ff88;background:#0f3460;color:#00ff88;font-weight:bold;cursor:pointer}
+.wd-modes button.active{background:#00ff88;color:#0f3460}
+.wd-hint{font-size:11px;color:#ff9f43;text-align:center;margin-top:8px}
+.wd-table td{padding:6px 4px;white-space:nowrap}
+.wd-table th{padding:10px 4px}
+.wd-table .coin-cell{text-align:left}
+.wd-table input{width:82px}
+.wd-table input.custom{border-color:#ff9f43}
+.wd-table small{display:block;font-size:10px;font-weight:bold;margin-top:3px}
+.wd-daily{color:#37f31c}
+html[data-theme="light"] .wd-daily{color:#046c4e}
+.wd-table .wd-time{font-weight:bold;white-space:normal}
+.wd-table .wd-time.ready{color:#00ff88}
+html[data-theme="light"] .wd-modes button{background:#fff;color:#1e3a6e;border-color:#7d93bd}
+html[data-theme="light"] .wd-modes button.active{background:#0559c9;color:#fff;border-color:#0559c9}
+html[data-theme="light"] .wd-hint{color:#b04a00}
+html[data-theme="light"] .wd-table .wd-time.ready{color:#046c4e}
+@media (max-width:520px){
+.wd-box{padding-left:8px;padding-right:8px}
+.wd-table{font-size:10px}
+.wd-table th{font-size:8px;padding:8px 2px;white-space:normal}
+.wd-table td{padding:5px 2px}
+.wd-table input{width:60px}
+.wd-table .coin-icon{width:16px;height:16px;margin-right:3px}
+}

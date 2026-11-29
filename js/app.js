@@ -128,9 +128,10 @@ function init() {
     addRow('new_list', false);
 
     // запити незалежні — вантажимо паралельно
-    loadCryptoPrices();
+    loadCryptoPrices().then(() => renderWithdraw());
     loadLeagues();
     initQuest();
+    initWithdraw();
 }
 
 init();

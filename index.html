@@ -33,17 +33,18 @@
     <link rel="preconnect" href="https://winter-thunder-5bd1.arabon3.workers.dev" crossorigin>
     <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
     <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-    <link rel="stylesheet" href="css/style.css?v=14">
-    <script src="lang/ua.js?v=14"></script>
-    <script src="lang/en.js?v=14"></script>
-    <script src="lang/es.js?v=14"></script>
-    <script src="js/core.js?v=14" defer></script>
-    <script src="js/calculator.js?v=14" defer></script>
-    <script src="js/miners.js?v=14" defer></script>
-    <script src="js/auditor.js?v=14" defer></script>
-    <script src="js/quest.js?v=14" defer></script>
-    <script src="js/progression.js?v=14" defer></script>
-    <script src="js/app.js?v=14" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=20">
+    <script src="lang/ua.js?v=20"></script>
+    <script src="lang/en.js?v=20"></script>
+    <script src="lang/es.js?v=20"></script>
+    <script src="js/core.js?v=20" defer></script>
+    <script src="js/calculator.js?v=20" defer></script>
+    <script src="js/withdraw-timer.js?v=20" defer></script>
+    <script src="js/miners.js?v=20" defer></script>
+    <script src="js/auditor.js?v=20" defer></script>
+    <script src="js/quest.js?v=20" defer></script>
+    <script src="js/progression.js?v=20" defer></script>
+    <script src="js/app.js?v=20" defer></script>
         <script async src="https://www.googletagmanager.com/gtm.js?id=G-8Y4D06SRP2"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -194,9 +195,37 @@
         <div class="res-label" data-lang="text_net_gain">Чистий приріст системи </div>
         <div class="res-val" id="res_total">+0.000 Ph</div>
         <div class="res-sub"><span data-lang="text_final_power">Фінальна потужність: ≈ </span><span id="f_total" class="acc-orange">0</span></div>
+        <div class="clean-final"><span data-lang="text_clean_final_power">Чиста фінальна потужність: ≈ </span><span id="clean_final" class="acc-orange">0</span></div>
         <div id="final_dist_next" class="final-dist-next" data-lang="text_after_changes_league">Після змін до наступної ліги: —</div>
         <label class="league-recalc"><input type="checkbox" id="league_recalc" checked autocomplete="off"> <span data-lang="league_recalc">Перемикати лігу при перевищенні макс. потужності ліги</span></label>
     </div>
+
+    <details id="wdBox" class="block wd-box">
+        <summary><span class="wd-new" data-lang="wd_new">НОВЕ</span> <span data-lang="wd_title">⏱️ Таймер виводу</span></summary>
+        <div class="wd-modes">
+            <button type="button" data-wd-mode="time" data-lang="wd_mode_time">Залишок часу</button>
+            <button type="button" data-wd-mode="date" data-lang="wd_mode_date">Прогнозована дата</button>
+        </div>
+        <div class="wd-modes">
+            <button type="button" data-wd-sort="profit" data-lang="wd_sort_profit">💰 Макс. прибуток за день</button>
+            <button type="button" data-wd-sort="fast" data-lang="wd_sort_fast">⚡ Найшвидший вивід</button>
+        </div>
+        <div id="wdHint" class="wd-hint" data-lang="wd_hint">Заповни таблицю калькулятора, щоб побачити час.</div>
+        <div class="table-wrapper">
+            <table class="wd-table">
+                <thead>
+                <tr>
+                    <th data-lang="table_coin">Койн</th>
+                    <th data-lang="wd_balance">Баланс</th>
+                    <th data-lang="wd_min">Мін. вивід</th>
+                    <th data-lang="wd_left">Залишилось</th>
+                    <th data-lang="wd_when">Коли</th>
+                </tr>
+                </thead>
+                <tbody id="wdBody"></tbody>
+            </table>
+        </div>
+    </details>
 
     <div class="block">
         <div class="block-title" data-lang="title_power_calculator">Калькулятор потужності</div>
