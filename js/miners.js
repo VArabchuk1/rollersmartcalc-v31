@@ -12,9 +12,43 @@ function filterMiners(miners) {
         (widthFilter === 'all' || m.width === Number(widthFilter)));
 }
 
+/* ---- режим «% / потужність» ----
+   Ефективний відсоток майнера ділимо на його потужність. Якщо в кімнаті є однакові майнери
+   (однакова назва + рівень), відсоток рахується лише з одного, тому повтор (DUPE) має відсоток 0. */
+const minerKey = m => `${m.name}|${m.levelLabel}`;
+
+function pctPerPower(m) {
+    const pct = m.isDupe ? 0 : (m.bonusPct || 0);
+    if (!(m.power > 0)) return pct > 0 ? Infinity : 0;
+    return pct / m.power;
+}
+
+/** Від найбільшого відношення до найменшого; при рівності — спершу менша потужність.
+    Щоб розвернути порядок, поміняй місцями 1 і -1 у рядку з rb > ra. */
+function compareByRatio(a, b) {
+    const ra = pctPerPower(a), rb = pctPerPower(b);
+    if (ra !== rb) return rb > ra ? 1 : -1;
+    return (a.power - b.power) || a.name.localeCompare(b.name);
+}
+
+/** Додає в блок сортування варіант «% / потужність», якщо його немає в index.html */
+function ensureRatioSortOption() {
+    if (document.querySelector('input[name="minerSortDir"][value="ratio"]')) return;
+    const row = document.querySelector('.sort-row');
+    if (!row) return;
+    const label = document.createElement('label');
+    label.innerHTML = '<input type="radio" name="minerSortDir" value="ratio"><span data-lang="sort_ratio">% / потужність</span>';
+    row.appendChild(label);
+}
+ensureRatioSortOption();
+
 function suggestMinersToRemove() {
     const target = $('minerPower').value;
     if (!target) return;
+
+    const sortRadio = document.querySelector('input[name="minerSortDir"]:checked');
+    const sortBy = sortRadio ? sortRadio.value : 'name';
+    const byRatio = sortBy === 'ratio';
 
     const newPower = (parseFloat(target) || 0) * UNIT_GH[$('minerUnit').value];
     const newBonus = num($('minerBonus').value);
@@ -29,15 +63,38 @@ function suggestMinersToRemove() {
     const toRemove = [];
     let tempPower = basePower;
     let tempBonus = baseBonus;
+    const candidates = filterMiners(state.efficiency);
 
-    for (const m of filterMiners(state.efficiency)) {
-        const nextPower = tempPower - m.power;
-        const nextBonus = tempBonus - (!m.isDupe ? m.bonusPct : 0);
-        const testEfficiency = (nextPower + newPower) * (1 + (nextBonus + newBonus) / 100);
-        if (testEfficiency < baseEfficiency) break;   // межа: далі видаляти невигідно
-        toRemove.push(m);
-        tempPower = nextPower;
-        tempBonus = nextBonus;
+    if (byRatio) {
+        // кандидати за відношенням %/потужність; ті, що не вписуються в «без втрати», пропускаємо
+        candidates.sort(compareByRatio);
+        const copies = new Map();   // скільки копій кожного майнера ще стоїть у кімнатах
+        for (const m of state.efficiency) copies.set(minerKey(m), (copies.get(minerKey(m)) || 0) + 1);
+
+        for (const m of candidates) {
+            const key = minerKey(m);
+            const left = (copies.get(key) || 1) - 1;
+            // відсоток втрачається лише коли знімається остання копія
+            const lostPct = left === 0 ? (m.bonusPct || 0) : 0;
+            const nextPower = tempPower - m.power;
+            const nextBonus = tempBonus - lostPct;
+            const testEfficiency = (nextPower + newPower) * (1 + (nextBonus + newBonus) / 100);
+            if (testEfficiency < baseEfficiency) continue;
+            copies.set(key, left);
+            toRemove.push({...m, lostPct});
+            tempPower = nextPower;
+            tempBonus = nextBonus;
+        }
+    } else {
+        for (const m of candidates) {
+            const nextPower = tempPower - m.power;
+            const nextBonus = tempBonus - (!m.isDupe ? m.bonusPct : 0);
+            const testEfficiency = (nextPower + newPower) * (1 + (nextBonus + newBonus) / 100);
+            if (testEfficiency < baseEfficiency) break;   // межа: далі видаляти невигідно
+            toRemove.push(m);
+            tempPower = nextPower;
+            tempBonus = nextBonus;
+        }
     }
 
     const gainEl = $('minPowerGainResult');
@@ -52,8 +109,7 @@ function suggestMinersToRemove() {
     const newGain = finalWithNew - withoutOld;
     gainEl.textContent = formatPower(newGain - oldLoss);
 
-    const sortRadio = document.querySelector('input[name="minerSortDir"]:checked');
-    const sortBy = sortRadio ? sortRadio.value : 'name';
+    // у режимі «% / потужність» порядок уже визначений відношенням
     if (sortBy === 'name') toRemove.sort((a, b) => a.name.localeCompare(b.name));
     else if (sortBy === 'power') toRemove.sort((a, b) => a.power - b.power);
 
@@ -70,7 +126,7 @@ function renderOptimalTable(tbodyId, miners, oldLoss, newGain) {
 
     const rows = miners.map(m => {
         totalPower += m.power;
-        if (!m.isDupe) totalPercent += m.bonusPct || 0;
+        totalPercent += m.lostPct !== undefined ? m.lostPct : (m.isDupe ? 0 : (m.bonusPct || 0));
         return `<tr>
 <td class="miner-cell bold rec">${thumbHtml(m.name, 'thumb-50')}<div class="mn-info"><span class="mn-name">${esc(m.name)}</span> <br><small class="mn-lvl">${esc(m.levelLabel)}</small> ${TAGS_HTML(m)}${m.locationHtml}</div></td>
 <td class="c-gray fs10 pad-sm">${formatPowerShort(m.power)}</td>
