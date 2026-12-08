@@ -315,10 +315,11 @@ function calculateAll() {
     const leagueFloor = getLeagueInfo(maxPower).cur.limit;
     const finalMaxPower = Math.max(leagueFloor,
         (!recalcEl || recalcEl.checked) ? rawFinalMax : Math.min(maxPower, rawFinalMax));
-    /* чиста фінальна потужність: майнери × (1 + відсоток майнерів) + стійки; без хом'яків, фреону та ігор */
+    /* чиста фінальна потужність: майнери × (1 + відсоток майнерів) + стійки − фреон; без хом'яків та ігор */
     const rackShift = newRows.reduce((s, r) => s + r.p * r.r / 100, 0)
         - oldRows.reduce((s, r) => s + r.p * r.r / 100, 0);
-    const cleanFinalPower = finalMinersBase * (1 + finalGlobalBonus / 100) + rackPower + rackShift;
+    const finalFreonPower = finalMinersBase * (freon / 100);   // = freonPower + freonDiff
+    const cleanFinalPower = finalMinersBase * (1 + finalGlobalBonus / 100) + rackPower + rackShift - finalFreonPower;
     $('clean_final').textContent = formatExact(cleanFinalPower);
     const finalNxt = getLeagueInfo(cleanFinalPower).nxt;
     const finalLeft = finalNxt ? finalNxt.limit - cleanFinalPower : undefined;
