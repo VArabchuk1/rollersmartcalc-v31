@@ -32,12 +32,12 @@ const coinConfig = name => COIN_BY_NAME.get((name || '').toLowerCase()) || DEFAU
 const LEAGUES = [
     {name: 'Bronze I', limit: 0}, {name: 'Bronze II', limit: 25e6}, {name: 'Bronze III', limit: 50e6},
     {name: 'Silver I', limit: 100e6}, {name: 'Silver II', limit: 150e6}, {name: 'Silver III', limit: 250e6},
-    {name: 'Gold I', limit: 650e6}, {name: 'Gold II', limit: 1.5e9}, {name: 'Gold III', limit: 3.5e9},
-    {name: 'Platinum I', limit: 16e9}, {name: 'Platinum II', limit: 50e9}, {name: 'Platinum III', limit: 100e9},
-    {name: 'Diamond I', limit: 200e9}, {name: 'Diamond II', limit: 375e9}, {name: 'Diamond III', limit: 650e9},
-    {name: 'Titan I', limit: 1.15e12}, {name: 'Titan II', limit: 2.16e12}, {name: 'Titan III', limit: 4e12},
-    {name: 'Emerald I', limit: 13e12}, {name: 'Emerald II', limit: 25e12}, {name: 'Emerald III', limit: 70e12},
-    {name: 'Legend', limit: 1e15}
+    {name: 'Gold I', limit: 800e6}, {name: 'Gold II', limit: 1.8e9}, {name: 'Gold III', limit: 6e9},
+    {name: 'Platinum I', limit: 20e9}, {name: 'Platinum II', limit: 60e9}, {name: 'Platinum III', limit: 90e9},
+    {name: 'Diamond I', limit: 180e9}, {name: 'Diamond II', limit: 350e9}, {name: 'Diamond III', limit: 800e9},
+    {name: 'Titan I', limit: 1.6e12}, {name: 'Titan II', limit: 2.8e12}, {name: 'Titan III', limit: 5e12},
+    {name: 'Emerald I', limit: 24e12}, {name: 'Emerald II', limit: 150e12}, {name: 'Emerald III', limit: 1e15},
+    {name: 'Legend', limit: 100e15}
 ];
 
 function getLeagueInfo(gh) {
