@@ -42,6 +42,7 @@ function analyzeRoom(roomData) {
 
     const groups = new Map();
     const efficiency = [];
+    let uniqueBonusPct = 0;     // сума відсотків унікальних майнерів (дублікати не рахуються)
 
     for (const m of miners) {
         const lvlLabel = `[Lvl ${m.level + 1}]`;
@@ -55,6 +56,7 @@ function analyzeRoom(roomData) {
         g.locs.push(loc);
 
         const bonusFrac = (m.bonus_percent || 0) / 10000;
+        if (!isDupe) uniqueBonusPct += bonusFrac * 100;
         const grossLoss = m.power * globalBonusMult + (isDupe ? 0 : bonusFrac * minersRaw);
 
         efficiency.push({
@@ -71,6 +73,7 @@ function analyzeRoom(roomData) {
             sellable: null
         });
     }
+    state.uniqueBonusPct = uniqueBonusPct;
     return {efficiency, groups};
 }
 
@@ -133,6 +136,7 @@ async function runAudit(roomPromise) {
         const roomData = await roomPromise;
         const {efficiency, groups} = analyzeRoom(roomData);
         state.efficiency = efficiency;
+        calculateAll();   // перерахунок з відсотком унікальних майнерів
 
         renderDupes(groups);
         efficiency.sort((a, b) => a.contribution - b.contribution);

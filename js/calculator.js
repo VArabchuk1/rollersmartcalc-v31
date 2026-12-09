@@ -247,7 +247,9 @@ function calculateAll() {
         hamsterPercent = a.hamsterBonusPercent;
         hamsterPower = a.hamsterBonusValue;
         freonPower = a.freonPower;
-        bonusPercent = a.bonusPowerPercent;
+        // відсоток унікальних майнерів з кімнат (API віддає його разом з бонусом від обміну);
+        // поки кімнати не завантажені — тимчасово беремо з API
+        bonusPercent = (typeof state.uniqueBonusPct === 'number') ? state.uniqueBonusPct : a.bonusPowerPercent;
         currentGame = a.currentPower;
         hammyHooksPower = state.hooks.hamstersPower;
         maxPower = a.maximumPower;
@@ -315,11 +317,10 @@ function calculateAll() {
     const leagueFloor = getLeagueInfo(maxPower).cur.limit;
     const finalMaxPower = Math.max(leagueFloor,
         (!recalcEl || recalcEl.checked) ? rawFinalMax : Math.min(maxPower, rawFinalMax));
-    /* чиста фінальна потужність: майнери × (1 + відсоток майнерів) + стійки − фреон; без хом'яків та ігор */
+    /* чиста фінальна потужність: майнери × (1 + відсоток унікальних майнерів) + стійки; без хом'яків, фреону та ігор */
     const rackShift = newRows.reduce((s, r) => s + r.p * r.r / 100, 0)
         - oldRows.reduce((s, r) => s + r.p * r.r / 100, 0);
-    const finalFreonPower = finalMinersBase * (freon / 100);   // = freonPower + freonDiff
-    const cleanFinalPower = finalMinersBase * (1 + finalGlobalBonus / 100) + rackPower + rackShift - finalFreonPower;
+    const cleanFinalPower = finalMinersBase * (1 + finalGlobalBonus / 100) + rackPower + rackShift;
     $('clean_final').textContent = formatExact(cleanFinalPower);
     const finalNxt = getLeagueInfo(cleanFinalPower).nxt;
     const finalLeft = finalNxt ? finalNxt.limit - cleanFinalPower : undefined;
@@ -377,6 +378,7 @@ async function getUserApiForCalculateNew() {
         const freonPercent = (freonPower / minersRaw) * 100;                        // сире значення
 
         Object.assign(state, {minersRaw, bonusRaw, hamsterPowerRaw});
+        state.uniqueBonusPct = null;   // скидаємо до завантаження кімнат нового користувача
         state.hooks = getHammyHooksDetails(d.temp, minersRaw);
         state.bonusPercentClear = d.bonus_percent / 100;                             // відсоток майнерів + сети, без хом'яків
 
