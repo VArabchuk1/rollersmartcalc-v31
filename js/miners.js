@@ -54,7 +54,7 @@ function suggestMinersToRemove() {
     const newBonus = num($('minerBonus').value);
 
     const basePower = state.minersRaw;
-    const baseBonus = state.bonusPercentClear;
+    const baseBonus = (typeof state.uniqueBonusPct === 'number') ? state.uniqueBonusPct : state.bonusPercentClear;
     const baseEfficiency = basePower * (1 + baseBonus / 100);
 
     const tbodyId = 'minersTableBodyRecommendation';
