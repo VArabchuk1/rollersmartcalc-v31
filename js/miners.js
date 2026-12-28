@@ -42,6 +42,29 @@ function ensureRatioSortOption() {
 }
 ensureRatioSortOption();
 
+/** Другий прохід: два варіанти, щоб різниця після змін була якомога ближчою до нуля.
+    plus  — найменша різниця, що лишається ≥ 0;  minus — найменша різниця, що йде в мінус.
+    Варіант = додатково зняти ще одну групу або поміняти одну зі знятих на іншу (swapFor). */
+function pickBalanceOptions(list, chosen, P, B, diffOf) {
+    const chosenSet = new Set(chosen);
+    const rest = list.filter(g => !chosenSet.has(g));
+    const D = diffOf(P, B);
+    let plus = null, minus = null;
+
+    const consider = (g, swapFor, diff) => {
+        if (diff >= 0) {
+            if (diff < D && (!plus || diff < plus.diff)) plus = {g, swapFor, diff};
+        } else if (!minus || diff > minus.diff) {
+            minus = {g, swapFor, diff};
+        }
+    };
+    for (const g of rest) {
+        consider(g, null, diffOf(P - g.power, B - g.pct));
+        for (const c of chosen) consider(g, c, diffOf(P + c.power - g.power, B + c.pct - g.pct));
+    }
+    return [plus, minus].filter(Boolean);
+}
+
 function suggestMinersToRemove() {
     const target = $('minerPower').value;
     if (!target) return;
@@ -54,6 +77,7 @@ function suggestMinersToRemove() {
     const newBonus = num($('minerBonus').value);
 
     const basePower = state.minersRaw;
+    // чистий відсоток унікальних майнерів (як у калькуляторі); поки кімнати не завантажені — з API
     const baseBonus = (typeof state.uniqueBonusPct === 'number') ? state.uniqueBonusPct : state.bonusPercentClear;
     const baseEfficiency = basePower * (1 + baseBonus / 100);
 
@@ -64,27 +88,42 @@ function suggestMinersToRemove() {
     let tempPower = basePower;
     let tempBonus = baseBonus;
     const candidates = filterMiners(state.efficiency);
+    const diffOf = (power, bonus) => (power + newPower) * (1 + (bonus + newBonus) / 100) - baseEfficiency;
+    let options = [];
 
     if (byRatio) {
-        // кандидати за відношенням %/потужність; ті, що не вписуються в «без втрати», пропускаємо
-        candidates.sort(compareByRatio);
-        const copies = new Map();   // скільки копій кожного майнера ще стоїть у кімнатах
-        for (const m of state.efficiency) copies.set(minerKey(m), (copies.get(minerKey(m)) || 0) + 1);
-
+        // Однакові майнери (назва + рівень) розглядаються ОДНІЄЮ групою: знімаються всі копії разом.
+        // Відсоток групи = відсоток однієї (унікальної) копії, віднімається один раз.
+        // Відношення для черги = відсоток однієї копії / сумарна потужність усіх копій групи.
+        // Окремо зняти лише дублікати не пропонуємо.
+        const groups = new Map();
         for (const m of candidates) {
-            const key = minerKey(m);
-            const left = (copies.get(key) || 1) - 1;
-            // відсоток втрачається лише коли знімається остання копія
-            const lostPct = left === 0 ? (m.bonusPct || 0) : 0;
-            const nextPower = tempPower - m.power;
-            const nextBonus = tempBonus - lostPct;
+            const k = minerKey(m);
+            let g = groups.get(k);
+            if (!g) groups.set(k, g = {uniq: null, dupes: []});
+            if (m.isDupe) g.dupes.push(m); else g.uniq = m;
+        }
+        const list = [...groups.values()].filter(g => g.uniq).map(g => {
+            const pct = g.uniq.bonusPct || 0;
+            const power = g.uniq.power + g.dupes.reduce((sum, d) => sum + d.power, 0);
+            const ratio = power > 0 ? pct / power : (pct > 0 ? Infinity : 0);
+            return {...g, pct, power, ratio};
+        });
+        // від найбільшого відношення до найменшого; при рівності — менша потужність. Для зворотного порядку поміняй 1 і -1.
+        list.sort((a, b) => (a.ratio !== b.ratio ? (b.ratio > a.ratio ? 1 : -1) : (a.power - b.power) || a.uniq.name.localeCompare(b.uniq.name)));
+
+        const chosen = [];
+        for (const g of list) {
+            const nextPower = tempPower - g.power;
+            const nextBonus = tempBonus - g.pct;
             const testEfficiency = (nextPower + newPower) * (1 + (nextBonus + newBonus) / 100);
-            if (testEfficiency < baseEfficiency) continue;
-            copies.set(key, left);
-            toRemove.push({...m, lostPct});
+            if (testEfficiency < baseEfficiency) continue;   // група не вписується — пропускаємо
+            toRemove.push({...g.uniq, lostPct: g.pct}, ...g.dupes.map(d => ({...d, lostPct: 0})));
+            chosen.push(g);
             tempPower = nextPower;
             tempBonus = nextBonus;
         }
+        options = pickBalanceOptions(list, chosen, tempPower, tempBonus, diffOf);
     } else {
         for (const m of candidates) {
             const nextPower = tempPower - m.power;
@@ -113,14 +152,14 @@ function suggestMinersToRemove() {
     if (sortBy === 'name') toRemove.sort((a, b) => a.name.localeCompare(b.name));
     else if (sortBy === 'power') toRemove.sort((a, b) => a.power - b.power);
 
-    renderOptimalTable(tbodyId, toRemove, oldLoss, newGain);
+    renderOptimalTable(tbodyId, toRemove, oldLoss, newGain, options);
 }
 
 const sellText = sellable => sellable
     ? `<span class="yes" data-lang="filter_sellable_yes">${esc(t('filter_sellable_yes', 'Так'))}</span>`
     : `<span class="no" data-lang="filter_sellable_no">${esc(t('filter_sellable_no', 'Ні'))}</span>`;
 
-function renderOptimalTable(tbodyId, miners, oldLoss, newGain) {
+function renderOptimalTable(tbodyId, miners, oldLoss, newGain, options = []) {
     const body = $(tbodyId);
     let totalPower = 0, totalPercent = 0;
 
@@ -143,6 +182,24 @@ function renderOptimalTable(tbodyId, miners, oldLoss, newGain) {
 <td class="tot-green"><span data-lang="text_loss">Втрата</span><br>-${formatPower(oldLoss)}</td>
 <td class="tot-green"><span data-lang="text_gain">Приріст</span><br>+${formatPower(newGain)}</td>
 </tr>`);
+
+    if (options.length) {
+        rows.push(`<tr><td colspan="5" class="tot-orange" style="text-align:center">${esc(t('text_balance_options', 'Варіанти для точнішої різниці (+ / −)'))}</td></tr>`);
+        for (const o of options) {
+            const u = o.g.uniq, positive = o.diff >= 0;
+            const copies = o.g.dupes.length + 1;
+            const locs = [u, ...o.g.dupes].map(m => m.locationHtml).join('');
+            const swap = o.swapFor ? `<br><small class="mn-lvl">↔ ${esc(o.swapFor.uniq.name)} ${esc(o.swapFor.uniq.levelLabel)}</small>` : '';
+            const dupe = copies > 1 ? `<span class="tag tag-dupe">×${copies}</span>` : '';
+            rows.push(`<tr>
+<td class="miner-cell bold rec">${thumbHtml(u.name, 'thumb-50')}<div class="mn-info"><span class="mn-name">${positive ? '➕' : '➖'} ${esc(u.name)}</span> <br><small class="mn-lvl">${esc(u.levelLabel)}</small> ${dupe}${swap}${locs}</div></td>
+<td class="c-gray fs10 pad-sm">${formatPowerShort(o.g.power)}</td>
+<td class="c-orange fs10 pad-sm">${o.g.pct.toFixed(2)}%</td>
+<td class="yes fs10">${u.width}</td>
+<td style="font-weight:bold;color:${positive ? '#00ff88' : '#ff4757'}">${positive ? '+' : '-'}${formatPower(Math.abs(o.diff))}</td>
+</tr>`);
+        }
+    }
 
     body.innerHTML = rows.join('');
     applyLanguage(body);
